@@ -36,7 +36,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: openwrt/openwrt
-          ref: openwrt-${{ env.OPENWRT_VERSION }}
+          ref: v${{ env.OPENWRT_VERSION }}
           path: openwrt
 
       - name: Install dependencies
