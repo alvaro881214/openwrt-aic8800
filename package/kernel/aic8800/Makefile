@@ -52,7 +52,8 @@ MAKE_OPTS:= \
 	CONFIG_AIC8800_WLAN_SUPPORT=m \
 	CONFIG_AIC_LOADFW_SUPPORT=m \
 	CONFIG_USB_BT=y \
-	CONFIG_RFTEST=y
+	CONFIG_RFTEST=y \
+	EXTRA_CFLAGS="-Wno-error=unused-label -Wno-error=unused-variable -Wno-error=unused-function"
 
 define Build/Compile
 	$(MAKE) -C "$(LINUX_DIR)" \
