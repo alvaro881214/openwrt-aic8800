@@ -53,7 +53,7 @@ MAKE_OPTS:= \
 	CONFIG_AIC_LOADFW_SUPPORT=m \
 	CONFIG_USB_BT=y \
 	CONFIG_RFTEST=y \
-	EXTRA_CFLAGS="-Wno-error=unused-label -Wno-error=unused-variable -Wno-error=unused-function"
+	EXTRA_CFLAGS="-Wno-error=unused-label -Wno-error=unused-variable -Wno-error=unused-function -Wno-error=implicit-fallthrough"
 
 define Build/Compile
 	$(MAKE) -C "$(LINUX_DIR)" \
