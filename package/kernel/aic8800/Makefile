@@ -22,6 +22,7 @@ PKG_LICENSE_FILES:=LICENSE
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 PKG_BUILD_PARALLEL:=1
 
+# Use mac80211 backports for kernel 6.6+ compatibility
 STAMP_CONFIGURED_DEPENDS := $(STAGING_DIR)/usr/include/mac80211-backport/backport/autoconf.h
 
 include $(INCLUDE_DIR)/kernel.mk
@@ -35,12 +36,16 @@ define KernelPackage/aic8800
          $(PKG_BUILD_DIR)/src/USB/driver_fw/drivers/aic8800/aic_load_fw/aic_load_fw.ko
   AUTOLOAD:=$(call AutoProbe,aic8800_fdrv aic_load_fw)
   PROVIDES:=kmod-aic8800-fdrv kmod-aic8800-load-fw
+  KERNEL_DEPENDS:=+kmod-cfg80211 +kmod-mac80211
 endef
 
 define KernelPackage/aic8800/description
   Kernel driver for AIC8800 Wi-Fi/Bluetooth USB combo chips
   (Radxa Rock Pi, etc.). Supports fullmac 802.11ac/ax with USB interface.
 endef
+
+# Use mac80211 backports headers for compatibility with kernel 6.6+
+BACKPORT_DIR:=$(STAGING_DIR)/usr/include/mac80211-backport
 
 MAKE_OPTS:= \
 	ARCH="$(LINUX_KARCH)" \
@@ -53,10 +58,11 @@ MAKE_OPTS:= \
 	CONFIG_AIC_LOADFW_SUPPORT=m \
 	CONFIG_USB_BT=y \
 	CONFIG_RFTEST=y \
-	EXTRA_CFLAGS="-Wno-error=unused-label -Wno-error=unused-variable -Wno-error=unused-function -Wno-error=implicit-fallthrough"
+	EXTRA_CFLAGS="-Wno-error=unused-label -Wno-error=unused-variable -Wno-error=unused-function -Wno-error=implicit-fallthrough -I$(BACKPORT_DIR)/backport -I$(BACKPORT_DIR)"
 
 define Build/Compile
-	$(MAKE) -C "$(LINUX_DIR)" \
+	# Ensure backports are built first
+	+$(MAKE) -C "$(LINUX_DIR)" \
 		$(MAKE_OPTS) \
 		M="$(PKG_BUILD_DIR)/src/USB/driver_fw/drivers/aic8800" \
 		modules
