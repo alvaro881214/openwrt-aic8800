@@ -31,12 +31,12 @@ include $(INCLUDE_DIR)/package.mk
 define KernelPackage/aic8800
   SUBMENU:=Wireless Drivers
   TITLE:=AIC8800 Wi-Fi/Bluetooth USB driver
-  DEPENDS:=+kmod-cfg80211 +kmod-mac80211 +kmod-usb-core @USB_SUPPORT @!LINUX_5_15
+  DEPENDS:=+kmod-cfg80211 +kmod-mac80211 +kmod-mac80211-backports +kmod-usb-core @USB_SUPPORT @!LINUX_5_15
   FILES:=$(PKG_BUILD_DIR)/src/USB/driver_fw/drivers/aic8800/aic8800_fdrv/aic8800_fdrv.ko \
          $(PKG_BUILD_DIR)/src/USB/driver_fw/drivers/aic8800/aic_load_fw/aic_load_fw.ko
   AUTOLOAD:=$(call AutoProbe,aic8800_fdrv aic_load_fw)
   PROVIDES:=kmod-aic8800-fdrv kmod-aic8800-load-fw
-  KERNEL_DEPENDS:=+kmod-cfg80211 +kmod-mac80211
+  KERNEL_DEPENDS:=+kmod-cfg80211 +kmod-mac80211 +kmod-mac80211-backports
 endef
 
 define KernelPackage/aic8800/description
